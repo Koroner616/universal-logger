@@ -1,0 +1,59 @@
+{
+  "name": "@koroner616/universal-logger",
+  "version": "1.0.0",
+  "description": "Sistema de logging universal para React, Lit Element, vanilla JS y Service Workers",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "webpack --mode=production",
+    "build:dev": "webpack --mode=development",
+    "build:watch": "webpack --mode=development --watch",
+    "clean": "rm -rf dist/",
+    "prepublishOnly": "yarn clean && yarn build",
+    "test": "echo \"Tests coming soon\" && exit 0"
+  },
+  "keywords": [
+    "logger",
+    "logging",
+    "react",
+    "lit-element",
+    "service-worker",
+    "universal",
+    "debugging",
+    "console",
+    "monitor",
+    "typescript"
+  ],
+  "author": "Ismael Balaguer <koroner616@gmail.com>",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.22.0",
+    "@babel/plugin-proposal-class-properties": "^7.18.6",
+    "@babel/preset-env": "^7.22.0",
+    "@babel/preset-react": "^7.22.0",
+    "babel-loader": "^9.1.0",
+    "copy-webpack-plugin": "^13.0.1",
+    "css-loader": "^6.8.0",
+    "mini-css-extract-plugin": "^2.7.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Koroner616/universal-logger.git"
+  },
+  "homepage": "https://github.com/Koroner616/universal-logger#readme",
+  "bugs": {
+    "url": "https://github.com/Koroner616/universal-logger/issues"
+  }
+}

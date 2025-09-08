@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Logger - Vanilla JS Example</title>
+    <link rel="stylesheet" href="../dist/universal-logger.css">
+</head>
+<body>
+    <div style="padding: 20px;">
+        <h1>Universal Logger - Vanilla JS Example</h1>
+        
+        <div style="margin-bottom: 10px;">
+            <button id="logInfo">Log Info Message</button>
+        </div>
+        
+        <div style="margin-bottom: 10px;">
+            <button id="logWarning">Log Warning Message</button>
+        </div>
+        
+        <div style="margin-bottom: 10px;">
+            <button id="logError">Log Error Message</button>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <button id="logWithData">Log with Data</button>
+        </div>
+    </div>
+
+    <script src="../dist/index.js"></script>
+    <script>
+        // El logger está disponible globalmente
+        const logger = window.UniversalLogger.LoggerService;
+        
+        // Configurar event listeners
+        document.getElementById('logInfo').addEventListener('click', function() {
+            logger.info('VanillaJS', 'This is an info message from vanilla JavaScript');
+        });
+        
+        document.getElementById('logWarning').addEventListener('click', function() {
+            logger.warning('VanillaJS', 'This is a warning message');
+        });
+        
+        document.getElementById('logError').addEventListener('click', function() {
+            logger.error('VanillaJS', 'This is an error message', {
+                errorCode: 500,
+                url: window.location.href
+            });
+        });
+        
+        document.getElementById('logWithData').addEventListener('click', function() {
+            logger.debug('VanillaJS', 'Debug message with complex data', {
+                user: { id: 123, name: 'John Doe' },
+                timestamp: new Date().toISOString(),
+                browser: navigator.userAgent
+            });
+        });
+        
+        // Log inicial
+        logger.info('VanillaJS', 'Application initialized');
+        
+        // Mostrar el logger UI programáticamente
+        // Nota: En vanilla JS tendrías que implementar tu propia UI o usar React
+        console.log('Universal Logger loaded successfully!');
+        console.log('Available methods:', Object.getOwnPropertyNames(logger.__proto__));
+    </script>
+</body>
+</html>
